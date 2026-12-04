@@ -15,21 +15,46 @@
             <h1>Student Programme Management</h1>
             <p>Welcome to the programme management system.</p>
 
-            <button id="loginButton">
+            <button id="loginButton" type="button" disabled>
                 Sign in with Your UC Staff Microsoft Account
             </button>
+
+            <p id="statusMessage"></p>
         </div>
     </main>
-<!-- Load Microsoft authentication library first -->
-<script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
 
-<!-- Load your login functionality -->
-<script type="module">
-    import { login, initialiseAuth } from "./js/auth.js";
+    <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
 
-    await initialiseAuth();
+    <script type="module">
+        import { login, initialiseAuth } from "./js/auth.js";
 
-    document.getElementById("loginButton")
-        .addEventListener("click", login);
-</script>
+        const button = document.getElementById("loginButton");
+        const status = document.getElementById("statusMessage");
+
+        button.addEventListener("click", async () => {
+            try {
+                status.textContent = "Connecting to Microsoft...";
+                await login();
+            } catch (error) {
+                console.error(error);
+                status.textContent = "Login error: " + error.message;
+            }
+        });
+
+        try {
+            if (typeof msal === "undefined") {
+                throw new Error("Microsoft authentication library did not load.");
+            }
+
+            await initialiseAuth();
+
+            button.disabled = false;
+            status.textContent = "Ready to sign in.";
+        } catch (error) {
+            console.error(error);
+            status.textContent = "Setup error: " + error.message;
+        }
+    </script>
+
+</body>
 </html>
