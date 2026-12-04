@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#003b5c">
+    <title>Student Programme Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="login-container">
+        <div class="login-content">
+            <h1>Student Programme Management</h1>
+            <p>Welcome to the programme management system.</p>
+
+            <button id="loginButton">
+                Sign in with UC Microsoft Account
+            </button>
+        </div>
+    </main>
+<script type="module">
+    import { login, initialiseAuth } from "./js/auth.js";
+
+    await initialiseAuth();
+
+    document.getElementById("loginButton")
+        .addEventListener("click", login);
+</script>
+</body>
+</html>

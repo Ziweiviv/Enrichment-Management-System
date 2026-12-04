@@ -1,0 +1,62 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6f8;
+    margin: 0;
+    color: #222;
+    min-height: 100vh;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.login-content {
+    width: 100%;
+    max-width: 420px;
+    padding: 36px 28px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+h1 {
+    font-size: clamp(24px, 5vw, 32px);
+    line-height: 1.25;
+}
+
+p {
+    color: #666;
+    line-height: 1.5;
+}
+
+button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 24px;
+    padding: 12px 18px;
+    background: #003b5c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005078;
+}
+
+button:focus-visible {
+    outline: 3px solid #e5a000;
+    outline-offset: 3px;
+}
