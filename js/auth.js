@@ -1,8 +1,8 @@
 
 const msalConfig = {
     auth: {
-        clientId: "YOUR_CLIENT_ID",
-        authority: "https://login.microsoftonline.com/YOUR_TENANT_ID",
+        clientId: "2840a731-76ee-40c7-8922-12deaaa72c39",
+        authority: "https://login.microsoftonline.com/dc781727-710e-4855-bc4c-690266a1b551",
         redirectUri: window.location.origin +
             window.location.pathname.replace(/[^/]*$/, "")
     },
@@ -11,10 +11,9 @@ const msalConfig = {
     }
 };
 
-// Initialise Microsoft authentication
 const msalInstance = new msal.PublicClientApplication(msalConfig);
 
-// Handle login and existing sessions
+// Initialise Microsoft authentication
 export async function initialiseAuth() {
     await msalInstance.initialize();
 
@@ -36,7 +35,7 @@ export async function initialiseAuth() {
 // Sign in with Microsoft
 export async function login() {
     await msalInstance.loginRedirect({
-        scopes: ["openid", "profile", "email"]
+        scopes: ["openid", "profile", "email", "User.Read", "Files.Read"]
     });
 }
 
@@ -61,7 +60,7 @@ export async function getAccessToken() {
     }
 
     const response = await msalInstance.acquireTokenSilent({
-        scopes: ["User.Read"],
+        scopes: ["Files.Read"],
         account
     });
 
