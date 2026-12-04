@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programme Dashboard</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <main class="dashboard-container">
+        <h1>Scholarship Programme Management</h1>
+        <p id="welcomeMessage">Welcome!</p>
+
+        <section class="dashboard-menu">
+            <h2>Programme Management</h2>
+
+            <button onclick="location.href='./students.html'">
+                Students
+            </button>
+
+            <button onclick="location.href='./attendance.html'">
+                Event Attendance
+            </button>
+
+            <button onclick="location.href='./projects.html'">
+                Impact Projects
+            </button>
+
+            <button onclick="location.href='./homebases.html'">
+                Home Bases
+            </button>
+        </section>
+
+        <button id="logoutButton" type="button">
+            Sign out
+        </button>
+    </main>
+
+    <script type="module">
+        import { initialiseAuth, getCurrentUser, logout }
+            from "./js/auth.js";
+
+        try {
+            await initialiseAuth();
+
+            const account = getCurrentUser();
+
+            if (!account) {
+                window.location.href = "./index.html";
+            } else {
+                document.getElementById("welcomeMessage").textContent =
+                    "Welcome, " + (account.name || account.username);
+            }
+        } catch (error) {
+            console.error(error);
+            document.getElementById("welcomeMessage").textContent =
+                "Unable to verify your sign-in.";
+        }
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", logout);
+    </script>
+
+</body>
+</html>
