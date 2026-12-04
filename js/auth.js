@@ -1,22 +1,20 @@
 
-import { PublicClientApplication } from "@azure/msal-browser";
-
-// Microsoft Entra application configuration
 const msalConfig = {
     auth: {
         clientId: "YOUR_CLIENT_ID",
         authority: "https://login.microsoftonline.com/YOUR_TENANT_ID",
-        redirectUri: window.location.origin
+        redirectUri: window.location.origin +
+            window.location.pathname.replace(/[^/]*$/, "")
     },
     cache: {
         cacheLocation: "sessionStorage"
     }
 };
 
-// Create authentication instance
-const msalInstance = new PublicClientApplication(msalConfig);
-
 // Initialise Microsoft authentication
+const msalInstance = new msal.PublicClientApplication(msalConfig);
+
+// Handle login and existing sessions
 export async function initialiseAuth() {
     await msalInstance.initialize();
 
@@ -35,14 +33,14 @@ export async function initialiseAuth() {
     return msalInstance.getActiveAccount();
 }
 
-// Sign in
+// Sign in with Microsoft
 export async function login() {
     await msalInstance.loginRedirect({
         scopes: ["openid", "profile", "email"]
     });
 }
 
-// Get current signed-in user
+// Get signed-in user
 export function getCurrentUser() {
     return msalInstance.getActiveAccount();
 }
@@ -54,7 +52,7 @@ export async function logout() {
     });
 }
 
-// Get Microsoft access token when needed
+// Get Microsoft Graph access token
 export async function getAccessToken() {
     const account = msalInstance.getActiveAccount();
 
@@ -62,22 +60,10 @@ export async function getAccessToken() {
         throw new Error("User is not signed in.");
     }
 
-    try {
-        const response = await msalInstance.acquireTokenSilent({
-            scopes: ["User.Read"],
-            account
-        });
+    const response = await msalInstance.acquireTokenSilent({
+        scopes: ["User.Read"],
+        account
+    });
 
-        return response.accessToken;
-
-    } catch (error) {
-        if (error instanceof Error) {
-            await msalInstance.acquireTokenRedirect({
-                scopes: ["User.Read"],
-                account
-            });
-        }
-
-        throw error;
-    }
+    return response.accessToken;
 }

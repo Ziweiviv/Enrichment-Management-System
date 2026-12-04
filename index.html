@@ -20,6 +20,10 @@
             </button>
         </div>
     </main>
+<!-- Load Microsoft authentication library first -->
+<script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
+
+<!-- Load your login functionality -->
 <script type="module">
     import { login, initialiseAuth } from "./js/auth.js";
 
@@ -28,5 +32,4 @@
     document.getElementById("loginButton")
         .addEventListener("click", login);
 </script>
-</body>
 </html>
