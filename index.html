@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#003b5c">
     <title>Student Programme Management</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
 
@@ -19,41 +19,62 @@
                 Sign in with Your UC Staff Microsoft Account
             </button>
 
-            <p id="statusMessage"></p>
+            <p id="statusMessage" role="status">
+                Loading Microsoft authentication...
+            </p>
         </div>
     </main>
 
+    <!-- Microsoft Authentication Library -->
     <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
 
+    <!-- Login functionality -->
     <script type="module">
-        import { login, initialiseAuth } from "./js/auth.js";
+        import {
+            login,
+            initialiseAuth,
+            getCurrentUser
+        } from "./js/auth.js";
 
         const button = document.getElementById("loginButton");
         const status = document.getElementById("statusMessage");
 
+        // Check whether Microsoft authentication loaded
+        if (typeof msal === "undefined") {
+            status.textContent =
+                "Error: Microsoft authentication library did not load.";
+            console.error("MSAL is not defined.");
+        } else {
+            initialiseAuth()
+                .then((account) => {
+                    if (account) {
+                        status.textContent =
+                            "Signed in as " + account.username;
+                    } else {
+                        status.textContent = "Ready to sign in.";
+                    }
+
+                    button.disabled = false;
+                })
+                .catch((error) => {
+                    console.error("Authentication setup error:", error);
+                    status.textContent =
+                        "Setup error: " + error.message;
+                });
+        }
+
+        // Sign in button
         button.addEventListener("click", async () => {
             try {
                 status.textContent = "Connecting to Microsoft...";
+                button.disabled = true;
                 await login();
             } catch (error) {
-                console.error(error);
+                console.error("Login error:", error);
                 status.textContent = "Login error: " + error.message;
+                button.disabled = false;
             }
         });
-
-        try {
-            if (typeof msal === "undefined") {
-                throw new Error("Microsoft authentication library did not load.");
-            }
-
-            await initialiseAuth();
-
-            button.disabled = false;
-            status.textContent = "Ready to sign in.";
-        } catch (error) {
-            console.error(error);
-            status.textContent = "Setup error: " + error.message;
-        }
     </script>
 
 </body>
